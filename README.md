@@ -1,227 +1,252 @@
-# 💳 Credit Card Fraud Detection
+# 💳 Payment Fraud Analytics Platform
 
-🔍 **About the Project**  
-This project is a full-fledged machine learning pipeline designed for the real-time detection of credit card frauds. It integrates multiple components including machine learning models, REST APIs, local database storage, and data visualization tools such as Power BI. The goal is to enable fast, accurate, and interpretable fraud detection that can be deployed in financial systems.
+An end-to-end **Credit Card Fraud Detection and Analytics Platform** that combines machine learning, REST APIs, SQL databases, and interactive business intelligence dashboards to detect fraudulent transactions in real time.
 
-This project includes:
-- A robust Flask API for transaction classification
-- Integration with MySQL to store prediction logs
-- Power BI dashboards that visualize fraud trends in real-time (locally)
-- A user-friendly UI hosted on Render for manual transaction input
-- Fully tuned ML models using GridSearchCV for optimal accuracy
+The system enables financial institutions to classify incoming transactions, maintain historical fraud logs, and monitor fraud trends through dynamic Power BI dashboards.
 
 ---
 
-## 🚀 Features
+# 🚀 Key Features
 
-- 🔗 Real-time fraud detection with multiple machine learning models
-- 🧠 Optimized ML models using GridSearchCV for parameter tuning
-- 💾 Local MySQL database to store incoming transaction predictions
-- 📊 Visual analytics using Power BI connected directly to MySQL
-- 🌐 Web-based user interface (HTML/CSS + Flask) for easy data entry
-- 📮 RESTful API tested with Postman
-- 📁 Modular project layout for easy understanding and expansion
+- Real-time credit card fraud prediction using Machine Learning
+- REST API built with Flask for online transaction scoring
+- MySQL integration for storing prediction history
+- Interactive Power BI dashboards for fraud analytics
+- Responsive web interface for transaction submission
+- Model optimization using GridSearchCV
+- Modular architecture for easy deployment and scalability
 
 ---
 
-## 📁 Project Structure
+# 🏗️ System Architecture
 
-```credit-card-fraud-detection/
-├── app.py                 # Main Flask web app serving the UI and predictions
-├── appsql.py              # Alternate Flask app using MySQL to store results
-├── config.py              # Configuration file containing MySQL credentials
-├── sql/                   # SQL scripts for setting up the database
-│   ├── create_table.sql   # SQL command to create fraud_logs table
-│   └── data.sql    # Sample insert statements to test the table
-├── models/                # Serialized models after training
-│   ├── best_fraud_detection_model.pkl
-│   └── best_fraud_detection_pipeline1.1.pkl.bz2
-├── notebooks/             # Jupyter Notebooks used during model building
-│   ├── TryFinal.ipynb     # Full training/testing pipeline
-│   └── TryFinalTunning.ipynb # GridSearchCV and tuning
-├── templates/             # HTML files for the Flask UI
-│   └── index.html         # Homepage for data entry
-├── images/                # Project screenshots
-│   ├── 1.png                          # Home page screenshot
-│   ├── 2.png                          # About page screenshot
-│   ├── flow_diagram.png              # System architecture flow
-│   ├── postman_test.png              # Postman test example
-│   ├── mysql_connection.png          # MySQL config in Power BI
-│   ├── powerbi_mysql.png             # Power BI table preview
-│   ├── transaction_overview.png      # Dashboard 1
-│   ├── demographic_insights.png      # Dashboard 2
-│   ├── geographic_analysis.png       # Dashboard 3
-│   ├── merchant_category.png         # Dashboard 4
-│   └── temporal_analysis.png         # Dashboard 5
-├── requirements.txt       # Python libraries used
-├── Projectppt.pptx        # Final presentation slides
-└── README.md              # Project documentation
-
+```
+User
+   │
+   ▼
+Flask Web Application
+   │
+   ▼
+Machine Learning Model
+   │
+   ├────────► Fraud Prediction
+   │
+   ▼
+MySQL Database
+   │
+   ▼
+Power BI Dashboard
 ```
 
 ---
 
-## 🔧 Setup & Installation
+# 🛠️ Technology Stack
 
-### 1. Clone Repository
+| Category | Technologies |
+|----------|--------------|
+| Programming | Python |
+| Machine Learning | Scikit-learn, Random Forest |
+| Backend | Flask |
+| Database | MySQL |
+| Data Processing | Pandas, NumPy |
+| API Testing | Postman |
+| Visualization | Power BI |
+| Model Optimization | GridSearchCV |
+
+---
+
+# 📂 Project Structure
+
+```
+credit-card-fraud-detection/
+
+├── app.py
+├── appsql.py
+├── config.py
+├── sql/
+│   ├── create_table.sql
+│   └── data.sql
+├── models/
+├── notebooks/
+├── templates/
+├── images/
+├── requirements.txt
+└── README.md
+```
+
+---
+
+# ⚙️ Installation
+
+### Clone Repository
+
 ```bash
-git clone https://github.com/sonikirtan110/credit-card-fraud-detection.git
+git clone https://github.com/sohumbansal/credit-card-fraud-detection.git
 cd credit-card-fraud-detection
 ```
 
-### 2. Install Dependencies
+### Install Dependencies
+
 ```bash
 pip install -r requirements.txt
 ```
 
-### 3. Configure MySQL
-Update `config.py` as shown:
-```pythonDB_CONFIG =
-{
-    'host': 'localhost',
-    'user': 'root',
-    'password': '1978',
-    'database': 'fraud',
-    'port': 3310,  # Updated port
-    'auth_plugin': 'mysql_native_password'
+### Configure Database
+
+Update the MySQL credentials inside **config.py**
+
+```python
+DB_CONFIG = {
+    "host": "localhost",
+    "user": "root",
+    "password": "password",
+    "database": "fraud",
+    "port": 3306
 }
 ```
 
-### 4. Initialize Database
-Run the following commands:
+### Initialize Database
+
 ```bash
 mysql -u root -p < sql/create_table.sql
 mysql -u root -p < sql/data.sql
 ```
 
-### 5. Run the Flask App
+### Run the Application
+
 ```bash
 python app.py
 ```
-Visit: [http://127.0.0.1:5000](http://127.0.0.1:5000)
 
----
-## Live Preview Links
+Open
 
-### PowerBi Live Preview: [Click Here](https://app.fabric.microsoft.com/view?r=eyJrIjoiZjhkMTVmMzUtNDJkOC00OGVlLTkzMDYtYzFiYWM4OWExMzI2IiwidCI6ImRhYTU5MmNhLWRlN2ItNGM1NC04ODM2LTkxYTY2OTBmZTE5NyJ9&pageName=227861ced3fd2f726a2c)
-### Novypro Live Preview: [Click Here](https://www.novypro.com/create_project/credit-card-fraud-detection%F0%9F%92%B3)
-### Ui Live Preview: [Click Here](https://credit-card-fraud-detection-gnkn.onrender.com/)
-
-## 📊 Dashboards (Local Power BI)
-
-Power BI is used **locally** to visualize fraud data from MySQL.
-
-Steps:
-1. Open Power BI Desktop → "Get Data" → "MySQL"
-2. Enter your MySQL credentials
-3. Select the `fraud_transactions` table
-4. Build visuals such as:
-   - Count of fraud vs non-fraud transactions
-   - Demographic-based filtering
-   - Fraud trends by date/time
-   - Merchant category fraud reports
+```
+http://127.0.0.1:5000
+```
 
 ---
 
-## 🧪 API Testing
+# 📡 REST API
 
-Use **Postman** to send test requests:
+### Endpoint
+
+```
+POST /predict
+```
+
+### Sample Request
+
 ```json
-POST http://127.0.0.1:5000/predict
 {
- "amt": 281.06,
-  "city_pop": 885,
-  "lat": 35.9946,
-  "long": -81.7266,
-  "merch_lat": 36.430124,
-  "merch_long": -81.179483,
-  "unix_time": 1325466397,
-  "category":"grocery_pos"
+    "amt":281.06,
+    "city_pop":885,
+    "lat":35.99,
+    "long":-81.72,
+    "merch_lat":36.43,
+    "merch_long":-81.17,
+    "unix_time":1325466397,
+    "category":"grocery_pos"
 }
 ```
 
-To confirm data is being logged, run:
-```sql
-SELECT * FROM fraud_transactions;
+### Sample Response
+
+```json
+{
+    "prediction":"Fraud"
+}
 ```
 
-You’ll see real-time logs of each prediction made by the model.
+API endpoints were validated using **Postman** before deployment.
 
 ---
 
-## 🖼️ Visuals
+# 📊 Business Intelligence Dashboard
 
-**📊 System Flow Diagram**  
-Shows data flow from user to model to MySQL to Power BI.  
-![Flow Diagram](images/flow_diagram.png)
+Power BI dashboards provide insights into fraud activity using data stored in MySQL.
 
-**📮 Postman API Test**  
-Sample request and successful JSON response.  
-![Postman](images/postman_test.png)
+### Dashboard Highlights
 
-**🔌 MySQL - Connection Setup (Power BI)**  
-How the database is linked with Power BI.  
-![MySQL Connection](images/mysql_connection.png)
+- Fraud vs Legitimate Transactions
+- Merchant Category Analysis
+- Geographic Fraud Distribution
+- Transaction Trends
+- Customer Demographics
+- Time-based Fraud Patterns
 
-**📈 Power BI - MySQL Table View**  
-Fraud logs live in Power BI dashboards.  
-![Power BI Table](images/powerbi_mysql.png)
-
-**🖥️ Flask UI - Home**  
-User interface for entering transaction data.  
-![Home](images/1.png)
-
-**🧾 Flask UI - About**  
-Describes the app functionality.  
-![About](images/2.png)
-
-**💹 Transaction Overview**  
-Fraud vs Legit overview.  
-![Overview](images/transaction_overview.png)
-
-**🧍 Demographic Insights**  
-Gender, age-based fraud ratios.  
-![Demographics](images/demographic_insights.png)
-
-**🗺️ Geographic Analysis**  
-Region-wise fraud spread.  
-![Geo](images/geographic_analysis.png)
-
-**🏪 Merchant Category Analysis**  
-Which merchants are more targeted.  
-![Merchant](images/merchant_category.png)
-
-**⏱️ Temporal Analysis**  
-Fraud rate vs time of day/week.  
-![Time](images/temporal_analysis.png)
+The dashboards automatically reflect newly predicted transactions stored in the database.
 
 ---
 
-## 📈 Model Performance
+# 📈 Model Performance
 
-| Metric      | Score    |
-|-------------|----------|
-| Accuracy    | 0.9959   |
-| ROC-AUC     | 0.9920   |
-| Precision   | 0.9990   |
-| Recall      | 0.9969   |
-| F1-Score    | **0.9979** |
+| Metric | Score |
+|---------|------:|
+| Accuracy | 99.59% |
+| ROC-AUC | 99.20% |
+| Precision | 99.90% |
+| Recall | 99.69% |
+| F1 Score | **99.79%** |
 
-> Model: Random Forest with balanced class weights and 200 trees.
+Model Used:
 
----
-
-## 📜 License
-Apache 2.0 — You’re free to use, modify, and distribute with attribution.
-
----
-
-## 📬 Contact
-**Kirtan Soni**  
-📧 sonikirtan2004@gmail.com  
-🔗 [LinkedIn](https://www.linkedin.com/in/kirtansoni02)
+- Random Forest Classifier
+- 200 Estimators
+- Balanced Class Weights
+- Hyperparameter tuning using GridSearchCV
 
 ---
 
-⭐ If you like this project, please star the repository and share!
+# 📸 Application Preview
 
+The project includes:
+
+- Flask Web Interface
+- REST API Testing (Postman)
+- System Architecture Diagram
+- Power BI Dashboards
+- Fraud Analytics Reports
+
+---
+
+# 💡 Future Enhancements
+
+- Docker Deployment
+- CI/CD Pipeline
+- JWT Authentication
+- Real-time Streaming with Kafka
+- Cloud Deployment (AWS / Azure)
+- Model Monitoring Dashboard
+
+---
+
+# 📚 Skills Demonstrated
+
+- Machine Learning
+- Fraud Detection
+- REST API Development
+- SQL Database Design
+- Data Visualization
+- Business Intelligence
+- ETL Pipeline
+- Flask Development
+- Power BI
+- Postman
+- MySQL
+- Python
+- Scikit-learn
+
+---
+
+# ⭐ Resume Highlights
+
+- Built an end-to-end fraud analytics platform integrating Machine Learning, Flask APIs, MySQL, and Power BI.
+- Developed automated fraud prediction pipelines with persistent transaction logging and interactive dashboards.
+- Optimized a Random Forest classifier using GridSearchCV, achieving **99.79% F1-score** on highly imbalanced transaction data.
+- Designed REST APIs for real-time fraud prediction and validated endpoints using Postman.
+
+---
+
+## License
+
+Apache 2.0
